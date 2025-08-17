@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Segmentation</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 40px;
+        }
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h2 {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Customer Segmentation</h1>
+    <form method="POST">
+        <input type="number" name="income" placeholder="Annual Income (k$)" step="0.1" required>
+        <input type="number" name="spending" placeholder="Spending Score (1-100)" step="0.1" required>
+        <button type="submit">Predict Segment</button>
+    </form>
+
+    {% if result is not none %}
+        <h2>Predicted Segment: {{ result }}</h2>
+    {% endif %}
+</body>
+</html>
